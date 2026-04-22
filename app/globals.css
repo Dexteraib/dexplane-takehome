@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ate-bg: #F4F1E8;
+  --color-ate-paper: #FCFAF3;
+  --color-ate-panel: #EDE9DC;
+  --color-ate-ink: #1A1915;
+  --color-ate-ink2: #6B6658;
+  --color-ate-ink3: #9F9A88;
+  --color-ate-line: #DDD6C4;
+  --color-ate-line2: #C4BDA8;
+  --color-ate-lime: #8FA332;
+  --color-ate-lime-soft: #E8EDC4;
+  --color-ate-coral: #E85A3C;
+  --color-ate-sun: #F4C430;
+
+  --font-display: var(--font-instrument-serif);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  background: #F4F1E8;
+  color: #1A1915;
+  font-family: var(--font-inter), -apple-system, system-ui, sans-serif;
+}
+
+@keyframes ate-scan {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+@keyframes ate-flip-h {
+  0%   { transform: scaleX(1); }
+  45%  { transform: scaleX(0.02); }
+  55%  { transform: scaleX(-0.02); }
+  100% { transform: scaleX(-1); }
+}
+
+@keyframes ate-unveil {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ate-unwrap {
+  0%   { opacity: 0; transform: scale(0.94); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ate-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes ate-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.ate-dot-1 { animation: ate-pulse 1.1s infinite; }
+.ate-dot-2 { animation: ate-pulse 1.1s infinite 0.18s; }
+.ate-dot-3 { animation: ate-pulse 1.1s infinite 0.36s; }
+
+.ate-checker {
+  background-image:
+    linear-gradient(45deg, #DDD6C4 25%, transparent 25%),
+    linear-gradient(-45deg, #DDD6C4 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #DDD6C4 75%),
+    linear-gradient(-45deg, transparent 75%, #DDD6C4 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+}
+
+.ate-btn {
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.ate-btn:hover {
+  border-color: #1A1915 !important;
 }
